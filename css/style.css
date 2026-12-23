@@ -2419,6 +2419,11 @@ body::after {
   min-height: 280px;
 }
 
+/* Cards without a link (no public demo) shouldn't look clickable */
+.project-card:not(:has(.project-card__overlay)) {
+  cursor: default;
+}
+
 .project-card:hover,
 .project-card:focus-visible {
   transform: translateY(-5px);
@@ -3258,6 +3263,11 @@ body::after {
   .filter-btn {
     justify-content: center;
     padding: 9px 12px;
+  }
+
+  /* Full-width first button keeps the remaining four in even pairs */
+  .filter-btn[data-filter="all"] {
+    grid-column: 1 / -1;
   }
 
   .projects__count {

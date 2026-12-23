@@ -187,27 +187,6 @@
             <span class="btn__icon">◆</span>
             View Blueprints
           </a>
-          <a
-            href="https://github.com/Demz07"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--secondary"
-          >
-            <span class="btn__icon">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path
-                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                />
-              </svg>
-            </span>
-            See the Code
-          </a>
         </div>
 
        <div class="hero__scroll-indicator reveal reveal--delay-5" aria-hidden="true">
@@ -466,7 +445,7 @@
               data-filter="all"
               aria-pressed="true"
             >
-              All Files<span class="filter-btn__count">09</span>
+              All Files<span class="filter-btn__count">17</span>
             </button>
             <button
               type="button"
@@ -474,7 +453,15 @@
               data-filter="games"
               aria-pressed="false"
             >
-              Games<span class="filter-btn__count">05</span>
+              Games<span class="filter-btn__count">09</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter="music"
+              aria-pressed="false"
+            >
+              Music<span class="filter-btn__count">03</span>
             </button>
             <button
               type="button"
@@ -482,7 +469,7 @@
               data-filter="solutions"
               aria-pressed="false"
             >
-              Solutions<span class="filter-btn__count">03</span>
+              Solutions<span class="filter-btn__count">04</span>
             </button>
             <button
               type="button"
@@ -495,7 +482,7 @@
           </div>
 
           <p class="projects__count" aria-live="polite">
-            <span id="projectsCount">09</span> FILES DECLASSIFIED
+            <span id="projectsCount">17</span> FILES DECLASSIFIED
           </p>
         </div>
 
@@ -526,17 +513,13 @@
               <h3 class="project-card__title">Dead Sector</h3>
             </div>
             <p class="project-card__description">
-              A side-scrolling pixel zombie shooter packed into a single
-              self-contained HTML file. Six unlockable gunners, eight undead
-              breeds, and twenty sectors with named bosses — fully playable
-              offline as an installable PWA.
+              A side-scrolling zombie shooter. Unlock new gunners,
+              fight through twenty sectors, and take down the
+              bosses.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">HTML5 Canvas</span>
-              <span class="tech-tag">Vanilla JS</span>
-              <span class="tech-tag">Web Audio</span>
-              <span class="tech-tag">PWA</span>
-              <span class="tech-tag">Python / Pillow</span>
+              <span class="tech-tag">Shooter</span>
+              <span class="tech-tag">Pixel Art</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -546,14 +529,6 @@
                 class="btn btn--small btn--primary"
               >
                 Play Now
-              </a>
-              <a
-                href="https://github.com/Demz07/dead-sector"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
-              >
-                GitHub Repo
               </a>
             </div>
           </article>
@@ -584,16 +559,13 @@
               <h3 class="project-card__title">HARIBON</h3>
             </div>
             <p class="project-card__description">
-              A one-button arcade flapper starring the Philippine eagle. Tap,
-              click, or press space to thread the gaps, chase a new personal
-              best, and jump straight back in — installable and playable even
-              with the network switched off.
+              A one-button arcade flyer starring the Philippine
+              eagle. Slip through the gaps and beat your best
+              score.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">HTML5 Canvas</span>
-              <span class="tech-tag">Vanilla JS</span>
-              <span class="tech-tag">Sprite Animation</span>
-              <span class="tech-tag">PWA</span>
+              <span class="tech-tag">Arcade</span>
+              <span class="tech-tag">One-Button</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -603,14 +575,6 @@
                 class="btn btn--small btn--primary"
               >
                 Play Now
-              </a>
-              <a
-                href="https://github.com/Demz07/HARIBON"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
-              >
-                GitHub Repo
               </a>
             </div>
           </article>
@@ -641,16 +605,12 @@
               <h3 class="project-card__title">3D Dice Roller</h3>
             </div>
             <p class="project-card__description">
-              A physics-driven 3D dice roller with real d6 pips, gravity,
-              collisions, friction, bounce, soft shadows, and automatic
-              top-face detection. Orbit, pinch to zoom, or drag and release the
-              scene to throw the dice yourself.
+              Realistic 3D dice you can throw yourself. Drag,
+              release, and let the physics decide.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">Three.js</span>
-              <span class="tech-tag">Cannon-es</span>
-              <span class="tech-tag">WebGL</span>
-              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">3D</span>
+              <span class="tech-tag">Physics</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -690,17 +650,12 @@
               <h3 class="project-card__title">Space Blocks</h3>
             </div>
             <p class="project-card__description">
-              A cosmic block-stacking puzzler with Classic, Endless, and
-              Adventure stage modes. Drift, place, and clear lines across
-              stages with a chiptune soundtrack, saved hi-scores, and full
-              touch controls.
+              A cosmic block puzzle. Clear lines in Classic,
+              Endless, or Adventure mode.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">HTML5 Canvas</span>
-              <span class="tech-tag">Vanilla JS</span>
-              <span class="tech-tag">Web Audio</span>
-              <span class="tech-tag">LocalStorage</span>
-              <span class="tech-tag">PWA</span>
+              <span class="tech-tag">Puzzle</span>
+              <span class="tech-tag">Retro</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -710,14 +665,6 @@
                 class="btn btn--small btn--primary"
               >
                 Play Now
-              </a>
-              <a
-                href="https://github.com/Demz07/space-blocks"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
-              >
-                GitHub Repo
               </a>
             </div>
           </article>
@@ -748,18 +695,12 @@
               <h3 class="project-card__title">Pixel Angler</h3>
             </div>
             <p class="project-card__description">
-              A tiny lofi pixel fishing sim. Walk the riverbank, cast your line,
-              and fill the fish dex — from Tilapia and Bangus to Golden Koi and
-              the legendary Bakunawa Fry — while saving up for better bait and
-              hooks at the tindahan.
+              A relaxing pixel fishing game. Cast your line, fill
+              your fish dex, and find the legendary catch.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">HTML5 Canvas</span>
-              <span class="tech-tag">Vanilla JS</span>
-              <span class="tech-tag">Web Audio</span>
-              <span class="tech-tag">LocalStorage</span>
-              <span class="tech-tag">PWA</span>
-              <span class="tech-tag">Python / Pillow</span>
+              <span class="tech-tag">Fishing</span>
+              <span class="tech-tag">Pixel Art</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -770,13 +711,321 @@
               >
                 Play Now
               </a>
+            </div>
+          </article>
+
+          <!-- ── SANDTRIS ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="games"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">GAME</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/sandtris.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">SANDTRIS</h3>
+            </div>
+            <p class="project-card__description">
+              A falling-block puzzle where every piece crumbles
+              into sand. Connect one color from wall to wall to
+              clear it.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Puzzle</span>
+              <span class="tech-tag">Sand Physics</span>
+            </div>
+            <div class="project-card__overlay">
               <a
-                href="https://github.com/Demz07/pixel-angler"
+                href="https://demz07.github.io/SANDTRIS/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
+                class="btn btn--small btn--primary"
               >
-                GitHub Repo
+                Play Now
+              </a>
+            </div>
+          </article>
+
+          <!-- ── UP TO TOP ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="games"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">GAME</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/up-to-top.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">Up to Top</h3>
+            </div>
+            <p class="project-card__description">
+              A cheerful climbing race to the summit. Play solo
+              challenges or race in rooms of up to six players.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Platformer</span>
+              <span class="tech-tag">Multiplayer</span>
+            </div>
+            <div class="project-card__overlay">
+              <a
+                href="https://demz07.github.io/UpToTop/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--small btn--primary"
+              >
+                Play Now
+              </a>
+            </div>
+          </article>
+
+          <!-- ── OVUM RUSH ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="games"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">GAME</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/ovum-rush.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">Ovum Rush</h3>
+            </div>
+            <p class="project-card__description">
+              A quirky pixel-art race. Steer, time your boosts,
+              and beat your rivals to the finish.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Arcade</span>
+              <span class="tech-tag">Multiplayer</span>
+            </div>
+            <div class="project-card__overlay">
+              <a
+                href="https://demz07.github.io/Ovum-Rush/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--small btn--primary"
+              >
+                Play Now
+              </a>
+            </div>
+          </article>
+
+          <!-- ── LOFICHAT ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="games"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">GAME</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/lofichat.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">LofiChat</h3>
+            </div>
+            <p class="project-card__description">
+              A cozy pixel-art hangout. Pick a character, share a
+              room code, and chat by text or voice.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Hangout</span>
+              <span class="tech-tag">Voice Chat</span>
+            </div>
+            <div class="project-card__overlay">
+              <a
+                href="https://demz07.github.io/LobbyChat/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--small btn--primary"
+              >
+                Join Chat
+              </a>
+            </div>
+          </article>
+
+          <!-- ── IPOD CLASSIC ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="music"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">MUSIC</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/ipod-classic.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">iPod Classic</h3>
+            </div>
+            <p class="project-card__description">
+              A nostalgic music player inspired by the classic
+              iPod, for your own files or online songs.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Music Player</span>
+              <span class="tech-tag">Retro</span>
+            </div>
+            <div class="project-card__overlay">
+              <a
+                href="https://demz07.github.io/ipod/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--small btn--primary"
+              >
+                Listen
+              </a>
+            </div>
+          </article>
+
+          <!-- ── POCKET MP3 PLAYER ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="music"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">MUSIC</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/pocket-mp3-player.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">Pocket MP3 Player</h3>
+            </div>
+            <p class="project-card__description">
+              A Y2K-style pocket player with custom skins, synced
+              lyrics, and a floating mini player.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Music Player</span>
+              <span class="tech-tag">Y2K</span>
+            </div>
+            <div class="project-card__overlay">
+              <a
+                href="https://demz07.github.io/pocket-mp3-player/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--small btn--primary"
+              >
+                Listen
+              </a>
+            </div>
+          </article>
+
+          <!-- ── SPOTIBAI ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="music"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">MUSIC</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/spotibai.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">SpotiBai</h3>
+            </div>
+            <p class="project-card__description">
+              A streaming-style music player with playlists,
+              synced lyrics, and shareable queues.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Music Player</span>
+              <span class="tech-tag">Lyrics</span>
+            </div>
+            <div class="project-card__overlay">
+              <a
+                href="https://demz07.github.io/SpotiBai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--small btn--primary"
+              >
+                Listen
               </a>
             </div>
           </article>
@@ -785,7 +1034,6 @@
           <article
             class="project-card glass-panel reveal"
             data-category="solutions"
-            tabindex="0"
           >
             <div class="project-card__status">
               <span
@@ -807,37 +1055,12 @@
               <h3 class="project-card__title">iBITS Portal</h3>
             </div>
             <p class="project-card__description">
-              A comprehensive digital platform to modernize campus
-              administrative tasks like attendance and payments for student
-              organizations at the PUP Lopez, Quezon Branch.
+              A campus portal that makes attendance and payments
+              easier for student organizations at PUP Lopez.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">ASP.NET Core MVC</span>
-              <span class="tech-tag">C#</span>
-              <span class="tech-tag">SQL Server</span>
-              <span class="tech-tag">Bootstrap 5</span>
-              <span class="tech-tag">QR Code Tech</span>
-            </div>
-            <div class="project-card__overlay">
-              <a
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--small btn--primary"
-                style="pointer-events: none; opacity: 0.5"
-                aria-disabled="true"
-                title="Internal project - no live demo available"
-              >
-                Live Demo
-              </a>
-              <a
-                href="https://github.com/Demz07/iBITS-Portal"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
-              >
-                GitHub Repo
-              </a>
+              <span class="tech-tag">Campus</span>
+              <span class="tech-tag">QR Attendance</span>
             </div>
           </article>
 
@@ -867,17 +1090,12 @@
               <h3 class="project-card__title">JeepTrack</h3>
             </div>
             <p class="project-card__description">
-              Real-time jeepney GPS tracking with dedicated driver and passenger
-              views. Drivers broadcast their live location while commuters
-              follow the route on an interactive map — built to stay light on
-              low-end phones and slow connections.
+              Live jeepney tracking for commuters and drivers,
+              built to stay light on low-end phones.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">JavaScript</span>
-              <span class="tech-tag">Firebase</span>
-              <span class="tech-tag">Geolocation API</span>
-              <span class="tech-tag">HTML/CSS</span>
-              <span class="tech-tag">PWA</span>
+              <span class="tech-tag">Transport</span>
+              <span class="tech-tag">Live Map</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -887,14 +1105,6 @@
                 class="btn btn--small btn--primary"
               >
                 Live Demo
-              </a>
-              <a
-                href="https://github.com/Demz07/jeeptrack"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
-              >
-                GitHub Repo
               </a>
             </div>
           </article>
@@ -925,18 +1135,13 @@
               <h3 class="project-card__title">TapTapos</h3>
             </div>
             <p class="project-card__description">
-              A self-service kiosk and BYOD ordering system for Filipino local
-              businesses. Customers order at a tablet or scan a QR code on their
-              own phone, while owners manage menus, live orders, VAT-ready
-              receipts, and sales reports from one dashboard.
+              Self-service ordering for local businesses.
+              Customers order by kiosk or QR code, and owners
+              manage it all in one place.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">TypeScript</span>
-              <span class="tech-tag">React</span>
-              <span class="tech-tag">Express</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">Drizzle ORM</span>
-              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">Ordering</span>
+              <span class="tech-tag">Business</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -947,13 +1152,50 @@
               >
                 Live Demo
               </a>
+            </div>
+          </article>
+
+          <!-- ── VAULT ── -->
+          <article
+            class="project-card glass-panel reveal"
+            data-category="solutions"
+            tabindex="0"
+          >
+            <div class="project-card__status">
+              <span
+                class="project-card__status-dot project-card__status-dot--live"
+              ></span>
+              OPERATIONAL
+              <span class="project-card__category">SOLUTION</span>
+            </div>
+            <div class="project-card__heading">
+              <img
+                class="project-card__icon"
+                src="assets/projects/vault.png"
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 class="project-card__title">Vault</h3>
+            </div>
+            <p class="project-card__description">
+              A private password manager that keeps your logins
+              encrypted on your own device.
+            </p>
+            <div class="project-card__tech">
+              <span class="tech-tag">Privacy</span>
+              <span class="tech-tag">Security</span>
+            </div>
+            <div class="project-card__overlay">
               <a
-                href="https://github.com/Demz07/TapTapos"
+                href="https://demz07.github.io/Password-Manager/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
+                class="btn btn--small btn--primary"
               >
-                GitHub Repo
+                Open App
               </a>
             </div>
           </article>
@@ -984,16 +1226,12 @@
               <h3 class="project-card__title">Solar System 3D</h3>
             </div>
             <p class="project-card__description">
-              An interactive 3D solar system you can explore at your own pace.
-              Drag to rotate, scroll to zoom, and click any planet, moon, or
-              spacecraft — from the ISS and Hubble to Voyager 1 — for a closer
-              look at the journey through space.
+              Explore the solar system in 3D. Click any planet,
+              moon, or spacecraft for a closer look.
             </p>
             <div class="project-card__tech">
-              <span class="tech-tag">WebGL</span>
-              <span class="tech-tag">3D Visualization</span>
-              <span class="tech-tag">JavaScript</span>
-              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">Space</span>
+              <span class="tech-tag">Interactive 3D</span>
             </div>
             <div class="project-card__overlay">
               <a
@@ -1003,14 +1241,6 @@
                 class="btn btn--small btn--primary"
               >
                 Explore
-              </a>
-              <a
-                href="https://github.com/Demz07/solar-system-web"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--small btn--secondary"
-              >
-                GitHub Repo
               </a>
             </div>
           </article>
