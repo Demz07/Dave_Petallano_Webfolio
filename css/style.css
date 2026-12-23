@@ -583,7 +583,9 @@ body::after {
 /* ═══════════════════════════════════════════
    REVEAL ANIMATIONS
    ═══════════════════════════════════════════ */
-.reveal {
+/* Only hidden while JS is available to reveal it (see boot gate in index.html).
+   :where() keeps the specificity the same as a plain .reveal */
+:where(.js) .reveal {
   opacity: 0;
   transform: translateY(40px);
   transition:
@@ -620,12 +622,31 @@ body::after {
   inset: 0;
   z-index: 99999;
   background: #000;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   transition:
     opacity 0.8s ease,
     visibility 0.8s ease;
+}
+
+/* Set by the boot gate in index.html, removed once the boot has finished */
+.booting .boot-screen {
+  display: flex;
+}
+
+.boot-screen__skip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  z-index: 3;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .boot-screen--hidden {
@@ -878,6 +899,8 @@ body::after {
    HERO SECTION
    ═══════════════════════════════════════════ */
 .hero {
+  /* Stops reloads landing 40px down by anchoring to a mid-reveal element */
+  overflow-anchor: none;
   position: relative;
   z-index: 1;
   min-height: 100vh;
@@ -3918,9 +3941,16 @@ button:focus:not(:focus-visible) {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  /* Scroll inside the terminal so the close button always stays on screen */
+  max-height: calc(100vh - 240px);
+  max-height: calc(100dvh - 240px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 .cv-modal__line {
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.8;
@@ -4109,19 +4139,6 @@ button:focus:not(:focus-visible) {
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
   transition: all var(--transition-fast);
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.cv-modal__close--visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 0.3s ease 0.2s,
-    transform 0.3s ease 0.2s,
-    color var(--transition-fast),
-    border-color var(--transition-fast),
-    background var(--transition-fast);
 }
 
 .cv-modal__close span {
@@ -5079,6 +5096,22 @@ button:focus:not(:focus-visible) {
   display: none !important;
 }
 
+/* Keep a focused field clear of the fixed nav, with its error in view */
+.form-input {
+  scroll-margin: 130px 0 80px;
+}
+
+.form-error {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #ff8a8a;
+}
+
+/* Cancels the form's flex gap while no message is showing */
+.contact__messages {
+  margin-top: -20px;
+}
+
 .contact__message {
   margin-top: 20px;
   padding: 24px;
@@ -5195,7 +5228,7 @@ button:focus:not(:focus-visible) {
 }
 
 .form-input--invalid {
-  border-color: rgba(255, 80, 80, 0.4) !important;
+  border-color: rgba(255, 80, 80, 0.75) !important;
   animation: inputShake 0.4s ease;
 }
 
