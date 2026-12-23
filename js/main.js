@@ -11,6 +11,8 @@
   const BootSequence = (() => {
     const screen = document.getElementById("bootScreen");
     const linesContainer = document.getElementById("bootLines");
+    const root = document.documentElement;
+    let finished = false;
 
     if (!screen || !linesContainer) return { init: () => {} };
 
@@ -297,10 +299,8 @@
 
     // ── Main Boot Runner ──
     async function runBoot() {
-      // Lock scroll during boot
-      document.body.style.overflow = "hidden";
-
       for (let i = 0; i < bootScript.length; i++) {
+        if (finished) return;
         const entry = bootScript[i];
 
         const line = document.createElement("div");
@@ -337,6 +337,7 @@
 
       // ★ Boot Complete — Faster dismiss on mobile
       await sleep(isMobile ? 400 : 600);
+      if (finished) return;
 
       // Final big glitch
       triggerGlitch();
@@ -348,17 +349,42 @@
       screen.classList.add("boot-screen--complete");
 
       await sleep(isMobile ? 500 : 800);
-      screen.classList.add("boot-screen--hidden");
+      finishBoot();
+    }
 
-      // Unlock scroll
+    // ── Dismiss the overlay — after the full sequence or an early skip ──
+    function finishBoot() {
+      if (finished) return;
+      finished = true;
+      document.removeEventListener("keydown", handleSkipKey);
+
+      // Only play the boot sequence once per browser session
+      try {
+        sessionStorage.setItem("portfolio-booted", "1");
+      } catch (e) {
+        // Storage unavailable — the sequence simply plays again next load
+      }
+
+      screen.classList.add("boot-screen--hidden");
       document.body.style.overflow = "";
 
       // Small delay then let hero reveals kick in
-      await sleep(isMobile ? 150 : 200);
+      setTimeout(() => {
+        document
+          .querySelectorAll(".hero .reveal")
+          .forEach((el) => el.classList.add("reveal--visible"));
+      }, isMobile ? 150 : 200);
 
-      // Trigger hero reveals
-      const heroReveals = document.querySelectorAll(".hero .reveal");
-      heroReveals.forEach((el) => el.classList.add("reveal--visible"));
+      // Remove the overlay entirely once its fade-out has finished
+      setTimeout(() => root.classList.remove("booting"), 900);
+    }
+
+    function handleSkipKey(e) {
+      // Leave browser shortcuts (Ctrl+R, Cmd+L, ...) and lone modifiers alone
+      if (e.ctrlKey || e.metaKey || e.altKey || e.key === "Shift") return;
+      // Don't let the skip key also scroll or press something underneath
+      if (e.key === " " || e.key === "Enter") e.preventDefault();
+      finishBoot();
     }
 
     function sleep(ms) {
@@ -366,14 +392,19 @@
     }
 
     function init() {
-      // Skip boot on reduced motion
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        screen.classList.add("boot-screen--hidden");
-        return;
-      }
+      // The inline script in index.html decides whether to boot: not for
+      // reduced motion, and only once per browser session
+      if (!root.classList.contains("booting")) return;
 
-      // Run the boot every time
-      runBoot();
+      // Lock scroll during boot
+      document.body.style.overflow = "hidden";
+      screen.addEventListener("click", finishBoot);
+      document.addEventListener("keydown", handleSkipKey);
+
+      runBoot().catch((err) => {
+        console.error("[BootSequence] Error:", err);
+        finishBoot();
+      });
     }
 
     return { init };
@@ -876,13 +907,8 @@
       const reveals = document.querySelectorAll(".reveal");
       if (!reveals.length) return;
 
-      const bootScreen = document.getElementById("bootScreen");
-      const bootAlreadyDone =
-        !bootScreen ||
-        bootScreen.classList.contains("boot-screen--hidden") ||
-        sessionStorage.getItem("portfolio-booted");
-
-      if (bootAlreadyDone) {
+      // During boot, BootSequence reveals the hero once the overlay is gone
+      if (!document.documentElement.classList.contains("booting")) {
         const heroReveals = document.querySelectorAll(".hero .reveal");
         setTimeout(() => {
           heroReveals.forEach((el) => el.classList.add("reveal--visible"));
@@ -1108,16 +1134,47 @@
       }
     }
 
+    const requiredMessages = {
+      name: "Please enter your name.",
+      email: "Please enter your email address.",
+      message: "Please enter a message.",
+    };
+
+    function getFieldError(input) {
+      if (input.validity.valid) return "";
+      if (input.validity.valueMissing && requiredMessages[input.name])
+        return requiredMessages[input.name];
+      if (input.validity.typeMismatch && input.type === "email")
+        return "Please enter a valid email, like name@example.com.";
+      return input.validationMessage;
+    }
+
+    function updateFieldError(input) {
+      const message = getFieldError(input);
+      const errorEl = document.getElementById(`${input.id}Error`);
+      input.classList.toggle("form-input--invalid", Boolean(message));
+      if (message) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.hidden = !message;
+      }
+    }
+
     function setupValidation() {
       const inputs = form.querySelectorAll(".form-input");
       inputs.forEach((input) => {
         input.addEventListener("invalid", (e) => {
+          // Replaces the browser's own bubble with our inline message
           e.preventDefault();
-          input.classList.add("form-input--invalid");
+          updateFieldError(input);
+          // Fires once per bad field, in order — focus only the first one
+          if (form.querySelector(".form-input--invalid") === input)
+            input.focus();
         });
         input.addEventListener("input", () => {
-          if (input.validity.valid)
-            input.classList.remove("form-input--invalid");
+          if (input.classList.contains("form-input--invalid"))
+            updateFieldError(input);
         });
       });
     }
@@ -1723,7 +1780,6 @@
       isAnimating = true;
       linesContainer.innerHTML = "";
       cursorLine.classList.remove("cv-modal__cursor-line--visible");
-      closeBtn.classList.remove("cv-modal__close--visible");
       await sleep(400);
       for (let i = 0; i < terminalScript.length; i++) {
         if (!modal.classList.contains("cv-modal--active")) break;
@@ -1732,7 +1788,6 @@
       }
       await sleep(300);
       cursorLine.classList.add("cv-modal__cursor-line--visible");
-      closeBtn.classList.add("cv-modal__close--visible");
       isAnimating = false;
     }
 
@@ -1755,7 +1810,6 @@
       setTimeout(() => {
         linesContainer.innerHTML = "";
         cursorLine.classList.remove("cv-modal__cursor-line--visible");
-        closeBtn.classList.remove("cv-modal__close--visible");
       }, 400);
     }
 
@@ -3178,5 +3232,8 @@
     LogoModal.init();
     CvModal.init();
     TerminalArcade.init();
+
+    // Everything started — cancel the "show page without JS" safety net
+    clearTimeout(window.bootFallbackTimer);
   });
 })();

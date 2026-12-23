@@ -12,10 +12,36 @@
     <title>Dave Quibral Petallano // Aspiring Web and Game Developer</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-    <link rel="icon" type="image/png" href="assets/fav-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/fav-icon.png" />
     <link rel="shortcut icon" href="assets/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Dave Petallano" />
+
+    <!-- Boot gate: the overlay and hidden .reveal states only apply while these
+         classes are set, so the page stays readable if js/main.js never runs. -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var booted = false;
+        try {
+          booted = sessionStorage.getItem("portfolio-booted") === "1";
+        } catch (e) {}
+
+        root.classList.add("js");
+        if (
+          !booted &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          root.classList.add("booting");
+
+        window.showPageWithoutJs = function () {
+          root.classList.remove("js", "booting");
+        };
+        // main.js cancels this once it has initialised
+        window.bootFallbackTimer = setTimeout(window.showPageWithoutJs, 5000);
+      })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,6 +138,7 @@
       </div>
       <div class="boot-screen__scanlines"></div>
       <div class="boot-screen__vignette"></div>
+      <div class="boot-screen__skip">[ TAP OR PRESS ANY KEY TO SKIP ]</div>
     </div>
 
     <!-- ═══════════════════════════════════════════
@@ -216,12 +243,18 @@
           <div class="about__photo-wrapper reveal">
             <div class="glass-panel about__photo-frame">
               <div class="about__photo-inner">
-                <img
-                  src="assets/headshot.jpg"
-                  alt="Professional headshot of Dave Petallano"
-                  class="about__photo"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcset="assets/headshot.webp" type="image/webp" />
+                  <img
+                    src="assets/headshot.jpg"
+                    alt="Professional headshot of Dave Petallano"
+                    class="about__photo"
+                    width="900"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
                 <div class="about__photo-overlay"></div>
 
                 <!-- ═══ GLITCH SYSTEM ═══ -->
@@ -401,7 +434,7 @@
   id="cvDownloadBtn"
 >
   <span class="btn__icon">⬡</span>
-  Download Declassified CV
+  CV Status: In Progress
 </button>
           </div>
         </div>
@@ -1186,7 +1219,9 @@
           placeholder='"Your Name"'
           required
           autocomplete="name"
+          aria-describedby="nameError"
         />
+        <p class="form-error" id="nameError" hidden></p>
       </div>
 
       <div class="form-group">
@@ -1202,7 +1237,9 @@
           placeholder='"your@email.com"'
           required
           autocomplete="email"
+          aria-describedby="emailError"
         />
+        <p class="form-error" id="emailError" hidden></p>
       </div>
 
       <div class="form-group">
@@ -1217,7 +1254,9 @@
           placeholder='"Your message..."'
           rows="6"
           required
+          aria-describedby="messageError"
         ></textarea>
+        <p class="form-error" id="messageError" hidden></p>
       </div>
 
       <button
@@ -1238,18 +1277,25 @@
         <span class="code-comment">// Messages transmitted via secure channel.</span>
       </p>
 
+      <!-- Live regions stay in the page so screen readers announce changes -->
+      <div class="contact__messages">
       <!-- Success Message -->
+      <div role="status">
       <div class="contact__message contact__message--success glass-panel" id="formSuccess" hidden>
         <div class="contact__message-icon">✓</div>
         <div class="contact__message-title">TRANSMISSION SUCCESSFUL</div>
         <div class="contact__message-text">Message received. I'll respond within 24-48 hours.</div>
       </div>
+      </div>
 
       <!-- Error Message -->
+      <div role="alert">
       <div class="contact__message contact__message--error glass-panel" id="formError" hidden>
         <div class="contact__message-icon">✕</div>
         <div class="contact__message-title">TRANSMISSION FAILED</div>
         <div class="contact__message-text" id="formErrorText">Something went wrong. Please try again.</div>
+      </div>
+      </div>
       </div>
 
     </div>
@@ -1467,6 +1513,6 @@
   </div>
 </div>
 
-    <script src="js/main.js"></script>
+    <script src="js/main.js" onerror="showPageWithoutJs()"></script>
   </body>
 </html>
